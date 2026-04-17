@@ -1,0 +1,149 @@
+#Create DynomoDB table
+
+	-> Login AWS Managent Console
+	-> search DynomoDB and click on it
+	->  click on create table
+	->  Table name ,give input for custom table name
+		ex: person
+	->  Primary Key : give input for partion key
+	
+		ex:personid
+	-> click on create
+	-> navigate to newly created table page
+	-> click on Explore Table items (initially it will be zero records)
+
+
+
+# Create IAM security group, users and attach appropirate policies
+
+	# Login AWS management console
+	
+		-> search IAM and click on it
+		-> navigate to Access Managent
+		-> click on Groups
+		-> click on create a new group
+		-> Group name : give input here
+			
+			ex: vrc-dev-group
+		-> Add policies to newly created users group
+		
+			Ex: AWSDynomoDBFull Access ,AWSSNSFullAcess
+			
+			
+			
+		->  navigate to IAM users
+		-> click on create new users
+		
+		-> user name : give input here for user
+		
+			Note : if needed
+				enable the following option and create new password
+				Provide user access to the AWS Management Console - optional
+		-> click on next
+		-> navigate to permissions options , radio button select  Add user to group
+		-> select group name from list of user groups displayed
+		-> navivagate to Review and create
+		-> click on create user
+		-> navigate to summary page
+		-> navigate Access keys
+		-> select appropriate use case options
+		
+			Ex:
+			
+			Use case
+				Command Line Interface (CLI)
+				You plan to use this access key to enable the AWS CLI to access your AWS account.
+				Local code
+				You plan to use this access key to enable application code in a local development environment to access your AWS account.
+				Application running on an AWS compute service
+				You plan to use this access key to enable application code running on an AWS compute service like Amazon EC2, Amazon ECS, or AWS Lambda to access your AWS account.
+				Third-party service
+				You plan to use this access key to enable access for a third-party application or service that monitors or manages your AWS resources.
+				Application running outside AWS
+				You plan to use this access key to authenticate workloads running in your data center or other infrastructure outside of AWS that needs to access your AWS resources.
+				Other
+				Your use case is not listed here.
+		
+		-> click on next
+		-> click on create access key
+		-> copy and save newly created  access key and secret key for further use.
+
+			Note : 
+				the above details should be used in DynamoDBConfig(@Configuration)
+				endpoint :https://dynamodb.ap-south-2.amazonaws.com
+				region:ap-south-2
+		-> click on Done
+		
+		
+	# create sb-aws-dynomodb-demo application
+
+		->mvn clean install
+		->ensure target/sb-aws-dynomodb-demo.jar
+		
+	#run SpringBootApplication
+	
+		test api endpoints using postman
+		localhost
+		
+	# AWS ElasticBeanStack :deploy sb-aws-dynomodb-demo.jar
+	
+	
+	#After succesfull deployment postman testing
+	
+		sample request
+			
+			{	
+				"name":"",
+				"email":"abcd@gmail.com"
+				"age":45,
+				"address":{
+					"city":"Hyderabad",
+					"state":"Telangana",
+					"pinCode":5000001
+				}
+							
+				
+			}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
